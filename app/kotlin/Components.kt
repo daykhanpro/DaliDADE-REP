@@ -68,6 +68,19 @@ fun GlassCard(
     Column(m, content = content)
 }
 
+/** Baş sahypadaky banner üçin gyzyl öwüşginli kartа */
+@Composable
+fun RedBannerCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier
+            .clip(shape)
+            .background(Brush.horizontalGradient(listOf(BannerLeft, BannerMid, BannerRight)))
+            .border(1.dp, BannerBorder, shape),
+        content = content
+    )
+}
+
 /** Ýokarky header: ýumşak kölegeli, ýokary galdyrylan görnüşde */
 @Composable
 fun TopBarShell(content: @Composable RowScope.() -> Unit) {
@@ -117,6 +130,7 @@ fun Waveform(modifier: Modifier = Modifier, color: Color = Accent) {
 private fun FloatingNote(
     symbol: String, dx: Float, dy: Float,
     duration: Int, delay: Int, size: TextUnit,
+    color: Color,
     modifier: Modifier = Modifier
 ) {
     val t by rememberInfiniteTransition(label = "note").animateFloat(
@@ -125,7 +139,7 @@ private fun FloatingNote(
         label = "n"
     )
     Text(
-        symbol, color = Accent, fontSize = size,
+        symbol, color = color, fontSize = size,
         modifier = modifier.graphicsLayer {
             translationX = dx * density * t
             translationY = dy * density * t
@@ -140,15 +154,15 @@ private fun FloatingNote(
 
 /** Tolkunyň daşyna çykyp duran ýaşyl aýdym notalary */
 @Composable
-fun MusicBurst(modifier: Modifier = Modifier) {
+fun MusicBurst(modifier: Modifier = Modifier, color: Color = Accent) {
     Box(modifier.size(width = 104.dp, height = 92.dp), contentAlignment = Alignment.Center) {
-        Waveform(Modifier.width(60.dp).height(46.dp))
-        FloatingNote("♪", -40f, -34f, 2600, 0, 20.sp)
-        FloatingNote("♫", 36f, -38f, 3000, 700, 22.sp)
-        FloatingNote("♪", 4f, -44f, 2800, 1400, 16.sp)
-        FloatingNote("♫", 44f, 8f, 3200, 1000, 16.sp)
-        FloatingNote("♪", -44f, 10f, 2700, 1900, 18.sp)
-        FloatingNote("♫", -14f, 36f, 3100, 2300, 15.sp)
+        Waveform(Modifier.width(60.dp).height(46.dp), color)
+        FloatingNote("♪", -40f, -34f, 2600, 0, 20.sp, color)
+        FloatingNote("♫", 36f, -38f, 3000, 700, 22.sp, color)
+        FloatingNote("♪", 4f, -44f, 2800, 1400, 16.sp, color)
+        FloatingNote("♫", 44f, 8f, 3200, 1000, 16.sp, color)
+        FloatingNote("♪", -44f, 10f, 2700, 1900, 18.sp, color)
+        FloatingNote("♫", -14f, 36f, 3100, 2300, 15.sp, color)
     }
 }
 
