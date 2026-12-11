@@ -75,7 +75,10 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
 
     Column(Modifier.fillMaxSize()) {
     TopBarShell {
-        Avatar(40.dp, Modifier.padding(start = 8.dp))
+        Column(Modifier.padding(start = 12.dp)) {
+            Text("Däli Däde", color = TextMain, fontSize = 18.sp, fontWeight = FontWeight.Bold, lineHeight = 20.sp)
+            Text("Syke Däli • Rep sözleri", color = TextDim, fontSize = 11.sp, lineHeight = 14.sp)
+        }
         Box(Modifier.weight(1f))
         IconButton(onClick = {
             if (showSearch) {
@@ -98,16 +101,10 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Column {
-                Text("Däli Däde", color = TextMain, fontSize = 32.sp, fontWeight = FontWeight.Bold)
-                Text("Syke Däli • Rep sözleri", color = TextDim, fontSize = 15.sp)
-            }
-        }
-        item {
             RedBannerCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Box(Modifier.fillMaxWidth().height(150.dp)) {
                     // Tolkun we notalar adamyň aňyrsynda
-                    MusicBurst(Modifier.align(Alignment.CenterEnd).padding(end = 63.dp), BannerAccent)
+                    MusicBurst(Modifier.align(Alignment.CenterEnd).padding(end = 63.dp), Accent, NoteGold)
                     // Kesilen surat: sagda, aşagyna ýapyşyk, çep gyrasy ýumşak ýitýär
                     Image(
                         painterResource(R.drawable.banner_man), null,
