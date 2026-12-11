@@ -95,8 +95,9 @@ private fun MainContent() {
         ) {
             NavHost(nav, startDestination = "home") {
                 composable("home") {
-                    HomeScreen(vm, onOpen = { nav.navigate("song/$it") }, onSettings = { goTab("about") })
+                    HomeScreen(vm, onOpen = { nav.navigate("song/$it") }, onSettings = { nav.navigate("settings") })
                 }
+                composable("settings") { SettingsScreen(vm) { nav.popBackStack() } }
                 composable("favs") { FavoritesScreen(vm) { nav.navigate("song/$it") } }
                 composable("about") { AboutScreen() }
                 composable(
