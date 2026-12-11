@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 val BgTop = Color(0xFF0E4A32)
-val BgBottom = Color(0xFF03130C)
+val BgBottom = Color(0xFF062214)
 val Accent = Color(0xFF3DDC97)
 val TextMain = Color(0xFFF2FBF6)
 val TextDim = Color(0xFFA9C7B8)
@@ -15,6 +15,14 @@ val CardBottom = Color(0x66123D2B)
 val CardBorder = Color(0x803F7A62)
 val BarBg = Color(0xF20B2E21)
 val ChipBg = Color(0x33000000)
+
+// Baş sahypadaky banner kartasynyň gyzyl öwüşgini
+val BannerLeft = Color(0xFF2D0A10)
+val BannerMid = Color(0xFF541521)
+val BannerRight = Color(0xFF761F2B)
+val BannerBorder = Color(0x59B04050)
+val BannerAccent = Color(0xFFE0485A)
+val BannerTextDim = Color(0xFFDDBCC1)
 
 private val Scheme = darkColorScheme(
     primary = Accent,
