@@ -1,5 +1,9 @@
 package com.tmrap.dalidade
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +31,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -44,8 +50,11 @@ import androidx.compose.material3.IconButton
 
 @Composable
 fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit) {
-    var query by rememberSaveable { mutableStateOf("") }
+    // remember (saveable däl): aýdyma girip yzyna çykanda gözleg meýdany ýene gizlin bolýar
+    var query by remember { mutableStateOf("") }
+    var showSearch by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     val list = remember(query, vm.songs) {
         val q = query.trim().lowercase()
         if (q.isEmpty()) vm.songs
@@ -58,7 +67,15 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
     TopBarShell {
         Avatar(40.dp, Modifier.padding(start = 8.dp))
         Box(Modifier.weight(1f))
-        IconButton(onClick = { runCatching { focus.requestFocus() } }) {
+        IconButton(onClick = {
+            if (showSearch) {
+                showSearch = false
+                query = ""
+                focusManager.clearFocus()
+            } else {
+                showSearch = true
+            }
+        }) {
             Icon(Icons.Filled.Search, null, tint = TextMain)
         }
         IconButton(onClick = onSettings) {
@@ -98,7 +115,13 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
                 }
             }
         }
-        item {
+        // Gizlin wagty element ýok, şonuň üçin kartanyň aşagynda artyk boşluk galmaýar
+        if (showSearch) item {
+            AnimatedVisibility(
+                visibleState = remember { MutableTransitionState(false).apply { targetState = true } },
+                enter = expandVertically() + fadeIn()
+            ) {
+            LaunchedEffect(Unit) { focus.requestFocus() }
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
@@ -107,6 +130,9 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
                 shape = RoundedCornerShape(28.dp),
                 placeholder = { Text("Aýdym ýa-da sözden gözle...", color = TextDim) },
                 leadingIcon = { Icon(Icons.Filled.Search, null, tint = Accent) },
+                trailingIcon = if (query.isNotEmpty()) {
+                    { ClearButton { query = "" } }
+                } else null,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedTextColor = TextMain,
@@ -118,6 +144,7 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
                     unfocusedContainerColor = ChipBg
                 )
             )
+            }
         }
         if (list.isEmpty()) {
             item {
