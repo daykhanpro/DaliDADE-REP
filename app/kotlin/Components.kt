@@ -23,7 +23,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -146,6 +149,23 @@ fun MusicBurst(modifier: Modifier = Modifier) {
         FloatingNote("♫", 44f, 8f, 3200, 1000, 16.sp)
         FloatingNote("♪", -44f, 10f, 2700, 1900, 18.sp)
         FloatingNote("♫", -14f, 36f, 3100, 2300, 15.sp)
+    }
+}
+
+/** Gözlegi arassalaýan tegelek, ýumşak kölegeli X düwmesi */
+@Composable
+fun ClearButton(onClick: () -> Unit) {
+    Box(
+        Modifier
+            .padding(end = 10.dp)
+            .size(28.dp)
+            .shadow(6.dp, CircleShape, ambientColor = Color.Black, spotColor = Color.Black)
+            .background(Color(0xFF1F6B4B), CircleShape)
+            .clip(CircleShape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(Icons.Filled.Close, null, tint = TextMain, modifier = Modifier.size(16.dp))
     }
 }
 
