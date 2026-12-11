@@ -154,15 +154,15 @@ private fun FloatingNote(
 
 /** Tolkunyň daşyna çykyp duran ýaşyl aýdym notalary */
 @Composable
-fun MusicBurst(modifier: Modifier = Modifier, color: Color = Accent) {
+fun MusicBurst(modifier: Modifier = Modifier, waveColor: Color = Accent, noteColor: Color = Accent) {
     Box(modifier.size(width = 104.dp, height = 92.dp), contentAlignment = Alignment.Center) {
-        Waveform(Modifier.width(60.dp).height(46.dp), color)
-        FloatingNote("♪", -40f, -34f, 2600, 0, 20.sp, color)
-        FloatingNote("♫", 36f, -38f, 3000, 700, 22.sp, color)
-        FloatingNote("♪", 4f, -44f, 2800, 1400, 16.sp, color)
-        FloatingNote("♫", 44f, 8f, 3200, 1000, 16.sp, color)
-        FloatingNote("♪", -44f, 10f, 2700, 1900, 18.sp, color)
-        FloatingNote("♫", -14f, 36f, 3100, 2300, 15.sp, color)
+        Waveform(Modifier.width(60.dp).height(46.dp), waveColor)
+        FloatingNote("♪", -40f, -34f, 2600, 0, 20.sp, noteColor)
+        FloatingNote("♫", 36f, -38f, 3000, 700, 22.sp, noteColor)
+        FloatingNote("♪", 4f, -44f, 2800, 1400, 16.sp, noteColor)
+        FloatingNote("♫", 44f, 8f, 3200, 1000, 16.sp, noteColor)
+        FloatingNote("♪", -44f, 10f, 2700, 1900, 18.sp, noteColor)
+        FloatingNote("♫", -14f, 36f, 3100, 2300, 15.sp, noteColor)
     }
 }
 
