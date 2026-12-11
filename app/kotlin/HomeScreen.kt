@@ -104,10 +104,10 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
             }
         }
         item {
-            GlassCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            RedBannerCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Box(Modifier.fillMaxWidth().height(150.dp)) {
                     // Tolkun we notalar adamyň aňyrsynda
-                    MusicBurst(Modifier.align(Alignment.CenterEnd).padding(end = 63.dp))
+                    MusicBurst(Modifier.align(Alignment.CenterEnd).padding(end = 63.dp), BannerAccent)
                     // Kesilen surat: sagda, aşagyna ýapyşyk, çep gyrasy ýumşak ýitýär
                     Image(
                         painterResource(R.drawable.banner_man), null,
@@ -139,7 +139,7 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
                         )
                         Text(
                             "${vm.songs.size} aýdymyň doly tekstleri • 100% Offline elýeterli",
-                            color = TextDim, fontSize = 12.sp, lineHeight = 16.sp,
+                            color = BannerTextDim, fontSize = 12.sp, lineHeight = 16.sp,
                             modifier = Modifier.padding(top = 8.dp)
                         )
                     }
