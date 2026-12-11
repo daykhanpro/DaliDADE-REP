@@ -54,25 +54,24 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
         }
     }
 
+    Column(Modifier.fillMaxSize()) {
+    TopBarShell {
+        Avatar(40.dp, Modifier.padding(start = 8.dp))
+        Box(Modifier.weight(1f))
+        IconButton(onClick = { runCatching { focus.requestFocus() } }) {
+            Icon(Icons.Filled.Search, null, tint = TextMain)
+        }
+        IconButton(onClick = onSettings) {
+            Icon(Icons.Filled.Settings, null, tint = TextMain)
+        }
+    }
     LazyColumn(
-        Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 130.dp),
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 110.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Avatar(46.dp)
-                Box(Modifier.weight(1f))
-                IconButton(onClick = { runCatching { focus.requestFocus() } }) {
-                    Icon(Icons.Filled.Search, null, tint = TextDim)
-                }
-                IconButton(onClick = onSettings) {
-                    Icon(Icons.Filled.Settings, null, tint = TextDim)
-                }
-            }
-        }
-        item {
-            Column(Modifier.padding(top = 8.dp)) {
+            Column {
                 Text("Däli Däde", color = TextMain, fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 Text("Syke Däli • Rep sözleri", color = TextDim, fontSize = 15.sp)
             }
@@ -86,8 +85,8 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
                     Column(Modifier.weight(1f)) {
                         Text(
                             "Däli Däde\nSözler Ummany",
-                            color = TextMain, fontSize = 22.sp, fontWeight = FontWeight.Bold,
-                            lineHeight = 28.sp
+                            color = TextMain, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                            lineHeight = 26.sp
                         )
                         Text(
                             "${vm.songs.size} aýdymyň doly tekstleri • 100% Offline elýeterli",
@@ -95,7 +94,7 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
                             modifier = Modifier.padding(top = 10.dp)
                         )
                     }
-                    Waveform(Modifier.padding(start = 12.dp).width(70.dp).height(56.dp))
+                    MusicBurst(Modifier.padding(start = 8.dp))
                 }
             }
         }
@@ -131,6 +130,7 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
             }
         }
         items(list, key = { it.id }) { s -> SongRow(s.title, s.album, s.year, s.verseCount) { onOpen(s.id) } }
+    }
     }
 }
 
