@@ -1,6 +1,13 @@
 package com.tmrap.dalidade
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.StartOffset
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -9,26 +16,39 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.sin
 
 @Composable
 fun GlassCard(
@@ -45,13 +65,41 @@ fun GlassCard(
     Column(m, content = content)
 }
 
+/** Ýokarky header: ýumşak kölegeli, ýokary galdyrylan görnüşde */
+@Composable
+fun TopBarShell(content: @Composable RowScope.() -> Unit) {
+    val shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
+    Row(
+        Modifier
+            .zIndex(1f)
+            .fillMaxWidth()
+            .shadow(14.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
+            .background(Brush.verticalGradient(listOf(Color(0xFF17604A), Color(0xFF0E3E2C))), shape)
+            .statusBarsPadding()
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content
+    )
+}
+
+/** Ritme goşulýan ýaly gymyldaýan tolkun */
 @Composable
 fun Waveform(modifier: Modifier = Modifier, color: Color = Accent) {
-    val h = listOf(0.3f, 0.6f, 0.9f, 0.5f, 1f, 0.7f, 0.4f, 0.8f, 0.35f)
+    val t by rememberInfiniteTransition(label = "wave").animateFloat(
+        0f, 1f,
+        infiniteRepeatable(tween(1800, easing = LinearEasing)),
+        label = "t"
+    )
     Canvas(modifier) {
-        val bw = size.width / (h.size * 2f - 1f)
-        h.forEachIndexed { i, v ->
-            val bh = size.height * v
+        val n = 9
+        val bw = size.width / (n * 2f - 1f)
+        val beat = 0.75f + 0.25f * abs(sin(PI.toFloat() * t * 2f))
+        for (i in 0 until n) {
+            val k = 1 + i % 3
+            val wave = 0.5f + 0.5f * sin(2f * PI.toFloat() * t * k + i * 0.9f)
+            val env = 1f - abs(i - (n - 1) / 2f) / n * 0.9f
+            val v = (0.2f + 0.8f * wave * env) * beat
+            val bh = size.height * v.coerceIn(0.12f, 1f)
             drawRoundRect(
                 color = color,
                 topLeft = Offset(i * 2 * bw, (size.height - bh) / 2f),
@@ -63,17 +111,47 @@ fun Waveform(modifier: Modifier = Modifier, color: Color = Accent) {
 }
 
 @Composable
-fun Avatar(size: Dp, modifier: Modifier = Modifier) {
-    Box(
-        modifier
-            .size(size)
-            .clip(CircleShape)
-            .background(Brush.linearGradient(listOf(Color(0xFF1F6B4B), Color(0xFF0A2A1D))))
-            .border(2.dp, Accent, CircleShape),
-        contentAlignment = Alignment.Center
-    ) {
-        Text("DD", color = TextMain, fontWeight = FontWeight.Bold, fontSize = (size.value * 0.34f).sp)
+private fun FloatingNote(
+    symbol: String, dx: Float, dy: Float,
+    duration: Int, delay: Int, size: TextUnit,
+    modifier: Modifier = Modifier
+) {
+    val t by rememberInfiniteTransition(label = "note").animateFloat(
+        0f, 1f,
+        infiniteRepeatable(tween(duration, easing = LinearEasing), initialStartOffset = StartOffset(delay)),
+        label = "n"
+    )
+    Text(
+        symbol, color = Accent, fontSize = size,
+        modifier = modifier.graphicsLayer {
+            translationX = dx * density * t
+            translationY = dy * density * t
+            alpha = if (t < 0.2f) t / 0.2f else (1f - t) / 0.8f
+            val s = 0.6f + 0.6f * t
+            scaleX = s
+            scaleY = s
+            rotationZ = dx * 0.3f * t
+        }
+    )
+}
+
+/** Tolkunyň daşyna çykyp duran ýaşyl aýdym notalary */
+@Composable
+fun MusicBurst(modifier: Modifier = Modifier) {
+    Box(modifier.size(width = 104.dp, height = 92.dp), contentAlignment = Alignment.Center) {
+        Waveform(Modifier.width(60.dp).height(46.dp))
+        FloatingNote("♪", -40f, -34f, 2600, 0, 20.sp)
+        FloatingNote("♫", 36f, -38f, 3000, 700, 22.sp)
+        FloatingNote("♪", 4f, -44f, 2800, 1400, 16.sp)
+        FloatingNote("♫", 44f, 8f, 3200, 1000, 16.sp)
+        FloatingNote("♪", -44f, 10f, 2700, 1900, 18.sp)
+        FloatingNote("♫", -14f, 36f, 3100, 2300, 15.sp)
     }
+}
+
+@Composable
+fun Avatar(size: Dp, modifier: Modifier = Modifier) {
+    Image(painterResource(R.drawable.ic_launcher), null, modifier.size(size))
 }
 
 @Composable
