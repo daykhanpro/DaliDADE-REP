@@ -127,15 +127,16 @@ private fun MainContent() {
 
 @Composable
 private fun BottomBar(current: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(32.dp)
-    Box(modifier.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
+    val shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
+    Box(modifier) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .clip(shape)
                 .background(BarBg)
                 .border(1.dp, CardBorder, shape)
-                .padding(vertical = 10.dp),
+                .navigationBarsPadding()
+                .padding(top = 10.dp, bottom = 10.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             tabs.forEach { t ->
