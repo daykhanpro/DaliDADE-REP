@@ -66,12 +66,9 @@ fun DetailScreen(
         ctx.startActivity(Intent.createChooser(i, "Paýlaş"))
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().navigationBarsPadding()) {
         // Top bar
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        TopBarShell {
             IconButton(onClick = onBack) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = TextMain)
             }
