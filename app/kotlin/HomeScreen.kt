@@ -4,7 +4,17 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,23 +105,44 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Int) -> Unit, onSettings: () -> Unit)
         }
         item {
             GlassCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                Row(
-                    Modifier.fillMaxWidth().padding(20.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(Modifier.weight(1f)) {
+                Box(Modifier.fillMaxWidth().height(150.dp)) {
+                    // Tolkun we notalar adamyň aňyrsynda
+                    MusicBurst(Modifier.align(Alignment.CenterEnd).padding(end = 63.dp))
+                    // Kesilen surat: sagda, aşagyna ýapyşyk, çep gyrasy ýumşak ýitýär
+                    Image(
+                        painterResource(R.drawable.banner_man), null,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .height(142.dp)
+                            .aspectRatio(0.965f)
+                            .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+                            .drawWithContent {
+                                drawContent()
+                                drawRect(
+                                    Brush.horizontalGradient(
+                                        listOf(Color.Transparent, Color.Black),
+                                        startX = 0f, endX = size.width * 0.3f
+                                    ),
+                                    blendMode = BlendMode.DstIn
+                                )
+                            },
+                        contentScale = ContentScale.Crop,
+                        alignment = Alignment.TopCenter
+                    )
+                    Column(
+                        Modifier.align(Alignment.CenterStart).width(158.dp).padding(start = 18.dp)
+                    ) {
                         Text(
                             "Däli Däde\nSözler Ummany",
-                            color = TextMain, fontSize = 20.sp, fontWeight = FontWeight.Bold,
-                            lineHeight = 26.sp
+                            color = TextMain, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                            lineHeight = 24.sp
                         )
                         Text(
                             "${vm.songs.size} aýdymyň doly tekstleri • 100% Offline elýeterli",
-                            color = TextDim, fontSize = 13.sp, lineHeight = 18.sp,
-                            modifier = Modifier.padding(top = 10.dp)
+                            color = TextDim, fontSize = 12.sp, lineHeight = 16.sp,
+                            modifier = Modifier.padding(top = 8.dp)
                         )
                     }
-                    MusicBurst(Modifier.padding(start = 8.dp))
                 }
             }
         }
